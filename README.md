@@ -58,6 +58,9 @@ Visit `http://localhost:3000`.
 3. Enable **Stripe Identity** for ID verification
 4. Point a webhook endpoint at `/api/stripe/webhook` and copy the signing
    secret into `.env.local`
+5. Set `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (same mode as `STRIPE_SECRET_KEY`).
+   It powers the in-app payout onboarding form and the ID verification popup.
+   Without it, both fall back to redirecting to Stripe-hosted pages.
 
 ## Next steps for Claude Code
 
