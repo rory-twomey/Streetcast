@@ -59,8 +59,12 @@ export default async function VerifyPage() {
           <div className="text-lg font-bold">Verification in progress</div>
           <p className="text-sm" style={{ color: "var(--graphite)" }}>
             We&apos;re checking your ID with our verification partner. This usually takes a few
-            minutes — check back shortly.
+            minutes, check back shortly.
           </p>
+          <p className="text-xs mt-2" style={{ color: "var(--graphite)" }}>
+            Didn&apos;t finish uploading your ID?
+          </p>
+          <StartVerificationButton />
         </>
       )}
 
