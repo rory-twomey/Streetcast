@@ -30,7 +30,7 @@ export default async function PayoutsPage() {
   const onboarded = talentProfile?.stripe_connect_onboarded ?? false;
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center px-8 text-center gap-4 max-w-sm mx-auto">
+    <div className="flex-1 flex flex-col items-center justify-center px-6 py-8 text-center gap-4 w-full max-w-md mx-auto">
       {onboarded ? (
         <>
           <div
@@ -42,7 +42,7 @@ export default async function PayoutsPage() {
           <div className="text-lg font-bold">Payouts are set up</div>
           <p className="text-sm" style={{ color: "var(--graphite)" }}>
             When a brand pays for a confirmed booking, funds are held until the gig is
-            completed, then paid out to this account — 5% platform fee already taken out.
+            completed, then paid out to this account. You get your full rate, no fees.
           </p>
         </>
       ) : (
@@ -56,7 +56,8 @@ export default async function PayoutsPage() {
           <div className="text-lg font-bold">Set up payouts</div>
           <p className="text-sm" style={{ color: "var(--graphite)" }}>
             Before a brand can pay you for a booking, we need your bank details. It takes
-            about 2 minutes through Stripe — Streetcast never sees your account number.
+            about 2 minutes, and it&apos;s handled securely by Stripe, so Streetcast never sees
+            your account number.
           </p>
           <StartPayoutSetupButton />
         </>
