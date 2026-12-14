@@ -40,7 +40,9 @@ export async function POST(request: Request) {
       })
       .eq("id", user.id);
 
-    return NextResponse.json({ url: session.url });
+    // clientSecret lets the page open Stripe's in-app verification popup;
+    // url is kept as a fallback for the hosted flow.
+    return NextResponse.json({ clientSecret: session.client_secret, url: session.url });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Couldn't start verification.";
     return NextResponse.json({ error: message }, { status: 500 });
