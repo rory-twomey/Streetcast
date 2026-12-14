@@ -31,8 +31,23 @@ export async function GET(request: Request) {
   }
 
   try {
-    const account = await stripe.accounts.retrieve(talentProfile.stripe_connect_account_id);
-    const onboarded = Boolean(account.charges_enabled && account.details_submitted);
+    const accountId = talentProfile.stripe_connect_account_id;
+    let onboarded = false;
+
+    try {
+      // Accounts are now created via the v2 Core Accounts API as recipient-only,
+      // so they never get charges_enabled. Ready = the transfers capability is active.
+      const account = await stripe.v2.core.accounts.retrieve(accountId, {
+        include: ["configuration.recipient"],
+      });
+      onboarded =
+        account.configuration?.recipient?.capabilities?.stripe_balance?.stripe_transfers?.status ===
+        "active";
+    } catch {
+      // Fallback for older accounts created through the v1 API.
+      const legacy = await stripe.accounts.retrieve(accountId);
+      onboarded = legacy.capabilities?.transfers === "active";
+    }
 
     await supabase
       .from("talent_profiles")
